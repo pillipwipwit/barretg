@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c2410c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1916" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Barres protéinées TG maison — recette modulable avec substitutions d'ingrédients">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barres TG">
+<title>Barres TG — Recette modulable</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23faf6f0'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='66' text-anchor='middle' font-family='Georgia,serif' font-size='52' font-weight='700' fill='%23faf6f0'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf6f0;
+  --bg-elev: #ffffff;
+  --bg-sunken: #f3ede3;
+  --ink: #1c1917;
+  --ink-2: #44403c;
+  --ink-3: #78716c;
+  --line: #e7e0d2;
+  --line-strong: #d6cdb9;
+  --accent: #c2410c;
+  --accent-soft: #fbeadb;
+  --accent-ink: #7c2d12;
+  --good: #4d7c0f;
+  --good-soft: #ecf3d8;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --shadow: 0 1px 2px rgba(28,25,23,.04), 0 4px 12px -2px rgba(28,25,23,.05);
+  --shadow-lg: 0 4px 8px rgba(28,25,23,.05), 0 16px 32px -8px rgba(28,25,23,.08);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1916;
+    --bg-elev: #25231f;
+    --bg-sunken: #14130f;
+    --ink: #f5f0e6;
+    --ink-2: #d6cfc0;
+    --ink-3: #968d7c;
+    --line: #36322b;
+    --line-strong: #4a463d;
+    --accent: #f97316;
+    --accent-soft: #3a1d0a;
+    --accent-ink: #fdba74;
+    --good: #84cc16;
+    --good-soft: #1f2810;
+    --warn: #fbbf24;
+    --warn-soft: #2a1f08;
+    --bad: #f87171;
+    --bad-soft: #2d1313;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px -2px rgba(0,0,0,.4);
+    --shadow-lg: 0 4px 8px rgba(0,0,0,.3), 0 16px 32px -8px rgba(0,0,0,.5);
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  background-image: 
+    radial-gradient(at 8% 0%, rgba(194,65,12,.04) 0%, transparent 40%),
+    radial-gradient(at 100% 12%, rgba(77,124,15,.04) 0%, transparent 35%);
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ───────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+.header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 18px;
+  font-style: italic;
+}
+.brand h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 2px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.macro-badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.macro-badge.good { background: var(--good-soft); color: var(--good); }
+.macro-badge.warn { background: var(--warn-soft); color: var(--warn); }
+.macro-badge.bad { background: var(--bad-soft); color: var(--bad); }
+
+/* ── Layout ──────────────────── */
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -.015em;
+  margin-bottom: 12px;
+}
+.card-title .num {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  vertical-align: middle;
+  margin-right: 8px;
+  letter-spacing: 0;
+}
+
+/* ── Hero macros ─────────────── */
+.hero {
+  background: linear-gradient(165deg, var(--bg-elev) 0%, var(--bg-sunken) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  opacity: .6;
+  pointer-events: none;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  margin-bottom: 16px;
+  position: relative;
+}
+.macros-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.macro {
+  text-align: center;
+  padding: 10px 4px;
+  background: var(--bg-elev);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+}
+.macro .value {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.macro .value .unit {
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-left: 2px;
+  font-weight: 500;
+}
+.macro .label {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 500;
+}
+.batch-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  position: relative;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.batch-line strong {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── Bars slider ─────────────── */
+.bars-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.bars-display {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1;
+  color: var(--accent);
+  min-width: 56px;
+  text-align: center;
+  font-feature-settings: 'tnum';
+}
+.bars-display small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 10px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.slider-wrap { flex: 1; }
+input[type=range] {
+  width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-elev);
+  box-shadow: 0 2px 6px rgba(194,65,12,.4);
+  cursor: pointer;
+}
+input[type=range]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-elev);
+  box-shadow: 0 2px 6px rgba(194,65,12,.4);
+  cursor: pointer;
+}
+
+/* ── Target protein control ──── */
+.target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.target-row label {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.target-row label small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-sunken);
+  border-radius: 8px;
+  padding: 2px;
+}
+.stepper button {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-family: var(--sans);
+}
+.stepper button:active { background: var(--bg-elev); }
+.stepper .value {
+  font-family: var(--mono);
+  font-weight: 600;
+  min-width: 52px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ── Ingredient cards ────────── */
+.ingredients { display: flex; flex-direction: column; gap: 10px; }
+.ing {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  transition: border-color .15s;
+}
+.ing.locked {
+  background: linear-gradient(0deg, var(--accent-soft) 0%, var(--bg-elev) 100%);
+  border-color: var(--accent);
+}
+.ing-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.ing-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.ing-name .lock {
+  font-size: 11px;
+  color: var(--accent);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.ing-amount {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.ing-amount .tbsp {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-top: 2px;
+  text-align: right;
+}
+.ing select {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 8px 10px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  margin-bottom: 8px;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+  cursor: pointer;
+}
+.ing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ing-macro {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.ing-macro span { white-space: nowrap; }
+.ing-macro b { color: var(--ink-2); font-weight: 600; }
+
+/* ── Steps ──────────────────── */
+.steps { display: flex; flex-direction: column; gap: 12px; }
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 1px;
+}
+.step-body { flex: 1; }
+.step-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.step-text {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.step-text b {
+  font-family: var(--mono);
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* ── Notes ──────────────────── */
+.notes {
+  background: var(--bg-sunken);
+  border: 1px dashed var(--line-strong);
+}
+.notes h3 {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+  color: var(--ink);
+}
+.notes h3:first-child { margin-top: 0; }
+.notes p {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.notes ul {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 8px;
+}
+.notes li {
+  font-size: 13px;
+  color: var(--ink-2);
+  padding-left: 16px;
+  position: relative;
+  margin-bottom: 4px;
+}
+.notes li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--ink-3);
+}
+
+/* ── Footer ─────────────────── */
+footer {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 11px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+}
+footer .reset {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* ── Tablet+ ─────────────────── */
+@media (min-width: 640px) {
+  main { padding: 24px; gap: 20px; }
+  .card { padding: 24px; }
+  .card-title { font-size: 26px; }
+  .ingredients { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ing.full { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">B</div>
+      <div>
+        <h1>Barres TG</h1>
+        <small>Recette modulable</small>
+      </div>
+    </div>
+    <span id="protein-badge" class="macro-badge good">— %P</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero macros -->
+  <section class="card hero">
+    <div class="hero-title">Par barre</div>
+    <div class="macros-grid">
+      <div class="macro"><span class="value" id="m-kcal">—</span><span class="label">kcal</span></div>
+      <div class="macro"><span class="value" id="m-prot">—<span class="unit">g</span></span><span class="label">prot.</span></div>
+      <div class="macro"><span class="value" id="m-lip">—<span class="unit">g</span></span><span class="label">lipides</span></div>
+      <div class="macro"><span class="value" id="m-fib">—<span class="unit">g</span></span><span class="label">fibres</span></div>
+    </div>
+    <div class="batch-line">
+      <span>Lot total : <strong id="batch-weight">—</strong> · <strong id="batch-kcal">—</strong> kcal</span>
+      <span>Net glucides : <strong id="m-glu">—</strong>g</span>
+    </div>
+  </section>
+
+  <!-- Bars control -->
+  <section class="card">
+    <h2 class="card-title"><span class="num">01</span>Format du lot</h2>
+    <div class="bars-control">
+      <div class="bars-display">
+        <span id="bars-count">7</span>
+        <small>barres</small>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="bars-input" min="4" max="14" value="7" step="1">
+      </div>
+    </div>
+    <div class="target-row">
+      <label>
+        Cible protéine / barre
+        <small>recalcule la quantité de protéine source</small>
+      </label>
+      <div class="stepper">
+        <button id="target-minus">−</button>
+        <span class="value"><span id="target-val">18</span> g</span>
+        <button id="target-plus">+</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ingredients -->
+  <section class="card">
+    <h2 class="card-title"><span class="num">02</span>Ingrédients</h2>
+    <div class="ingredients" id="ingredients-list"></div>
+  </section>
+
+  <!-- Steps -->
+  <section class="card">
+    <h2 class="card-title"><span class="num">03</span>Préparation</h2>
+    <div class="steps" id="steps-list"></div>
+  </section>
+
+  <!-- Notes -->
+  <section class="card notes">
+    <h3>Logique de substitution</h3>
+    <p>La quantité de protéine (WPI ou pois+riz) est <em>recalculée automatiquement</em> pour maintenir la cible par barre, en tenant compte de la protéine apportée par tous les autres ingrédients (glycine, chia, fruits à coque…).</p>
+
+    <h3>Garde-fou 30 % protéines</h3>
+    <p>Le badge en haut à droite indique la part calorique des protéines :</p>
+    <ul>
+      <li><b>vert</b> ≥ 33 % — confortable</li>
+      <li><b>orange</b> 30–33 % — au seuil</li>
+      <li><b>rouge</b> &lt; 30 % — réduire le gras ou augmenter la cible P/barre</li>
+    </ul>
+
+    <h3>Texture</h3>
+    <p>Si la pâte est trop sèche après le gel chia/psyllium, ajouter 1 c. à café d'eau. Si trop collante, +5 g de protéine en poudre.</p>
+
+    <h3>Conservation</h3>
+    <p>5 jours au frigo en boîte hermétique avec papier sulfu entre les barres. 6 semaines au congélateur. Pas de conservation à T° ambiante.</p>
+
+    <h3>Données nutritionnelles</h3>
+    <p>Sources : étiquettes Bulk, Ciqual 2020, USDA FoodData Central. Glycine et sirop Nick's modélisés selon spec produit fabricant.</p>
+  </section>
+
+  <footer>
+    Données stockées localement · v1.0
+    <br>
+    <button class="reset" id="reset-btn">↻ Réinitialiser</button>
+  </footer>
+
+</main>
+
+<script>
+/* ===========================================================
+   DATA — nutrition per 100g, tbsp weight in g (or ml for liquids)
+   =========================================================== */
+
+const NUTRITION = {
+  // Protein sources
+  wpi:        { name: 'WPI hydrolysé Bulk',        P: 88, F: 2,  C: 3,  fib: 0,  kcal: 378, tbsp: 7 },
+  vegan:      { name: 'Pois + Riz 70/30',          P: 80, F: 5,  C: 5,  fib: 0,  kcal: 385, tbsp: 8 },
+  // Nut butters
+  hazelnut:   { name: 'Beurre de noisette',        P: 15, F: 61, C: 7,  fib: 10, kcal: 660, tbsp: 16 },
+  peanut:     { name: 'Beurre de cacahuète',       P: 25, F: 50, C: 14, fib: 6,  kcal: 600, tbsp: 16 },
+  almondB:    { name: "Purée d'amandes",           P: 21, F: 55, C: 9,  fib: 10, kcal: 614, tbsp: 16 },
+  // Powder / ground nuts
+  almondP:    { name: "Poudre d'amandes",          P: 21, F: 50, C: 12, fib: 10, kcal: 580, tbsp: 7 },
+  macadamia:  { name: 'Macadamia moulue',          P: 8,  F: 76, C: 5,  fib: 9,  kcal: 718, tbsp: 7 },
+  pistachio:  { name: 'Pistache moulue',           P: 20, F: 45, C: 18, fib: 10, kcal: 562, tbsp: 7 },
+  coconut:    { name: 'Copeaux de coco',           P: 7,  F: 65, C: 8,  fib: 16, kcal: 660, tbsp: 5 },
+  // Fixed ingredients
+  chia:       { name: 'Graines de chia',           P: 17, F: 31, C: 8,  fib: 34, kcal: 486, tbsp: 13 },
+  psyllium:   { name: 'Psyllium (poudre)',         P: 0,  F: 0,  C: 1,  fib: 78, kcal: 71,  tbsp: 5 },
+  glycine:    { name: 'Glycine',                   P: 100,F: 0,  C: 0,  fib: 0,  kcal: 400, tbsp: 14 },
+  vanilla:    { name: 'Vanille en poudre',         P: 0,  F: 0,  C: 0,  fib: 0,  kcal: 20,  tbsp: 3 },
+  syrup:      { name: "Sirop Nick's",              P: 0,  F: 0,  C: 0,  fib: 0,  kcal: 10,  tbsp: 15, liquid: true },
+  water:      { name: 'Eau tiède',                 P: 0,  F: 0,  C: 0,  fib: 0,  kcal: 0,   tbsp: 15, liquid: true },
+};
+
+/* ===========================================================
+   STATE — base per 7 bars
+   =========================================================== */
+
+const DEFAULT_STATE = {
+  bars: 7,
+  targetProtein: 18,  // g per bar
+  selections: {
+    protein: 'wpi',
+    nutbutter: 'hazelnut',
+    powder: 'almondP',
+  },
+  amounts: {
+    // protein amount is auto-computed
+    nutbutter: 90,
+    powder:    60,
+    chia:      15,
+    psyllium:  20,
+    glycine:   14,
+    vanilla:   6,
+    syrup:     35,
+    water:     90,
+  },
+  scaleBase: 7, // bars to which the amounts above correspond
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('barres-tg-v1');
+    if (saved) {
+      const s = JSON.parse(saved);
+      return { ...DEFAULT_STATE, ...s, selections: { ...DEFAULT_STATE.selections, ...(s.selections||{}) }, amounts: { ...DEFAULT_STATE.amounts, ...(s.amounts||{}) } };
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function saveState() {
+  try { localStorage.setItem('barres-tg-v1', JSON.stringify(state)); } catch(e){}
+}
+
+/* ===========================================================
+   INGREDIENT SCHEMA — order + substitution options
+   =========================================================== */
+
+const SCHEMA = [
+  { key: 'protein',   kind: 'substitutable-locked', options: ['wpi', 'vegan'], stepHint: 'protéine en poudre' },
+  { key: 'nutbutter', kind: 'substitutable',        options: ['hazelnut', 'peanut', 'almondB'], stepHint: 'beurre de noix' },
+  { key: 'powder',    kind: 'substitutable',        options: ['almondP', 'macadamia', 'pistachio', 'coconut'], stepHint: 'poudre/concassé' },
+  { key: 'chia',      kind: 'fixed' },
+  { key: 'psyllium',  kind: 'fixed' },
+  { key: 'glycine',   kind: 'fixed' },
+  { key: 'vanilla',   kind: 'fixed' },
+  { key: 'syrup',     kind: 'fixed' },
+  { key: 'water',     kind: 'fixed' },
+];
+
+/* ===========================================================
+   CALC HELPERS
+   =========================================================== */
+
+function getNutrition(key) {
+  // resolve substitutable keys
+  if (key === 'protein' || key === 'nutbutter' || key === 'powder') {
+    return NUTRITION[state.selections[key]];
+  }
+  return NUTRITION[key];
+}
+
+function getDisplayName(key) {
+  return getNutrition(key).name;
+}
+
+// Scaled amount (in current bars context)
+function scaledAmount(key) {
+  const scale = state.bars / state.scaleBase;
+  if (key === 'protein') return computeProteinAmount();
+  return state.amounts[key] * scale;
+}
+
+function computeProteinAmount() {
+  // Sum P contribution from non-protein ingredients at current scale
+  const scale = state.bars / state.scaleBase;
+  let otherP = 0;
+  ['nutbutter','powder','chia','psyllium','glycine','vanilla','syrup','water'].forEach(k => {
+    const n = getNutrition(k);
+    otherP += state.amounts[k] * scale * n.P / 100;
+  });
+  const targetTotal = state.targetProtein * state.bars;
+  const need = Math.max(0, targetTotal - otherP);
+  const proteinN = getNutrition('protein');
+  return need / (proteinN.P / 100);
+}
+
+function computeMacros() {
+  let kcal = 0, P = 0, F = 0, C = 0, fib = 0, weight = 0;
+  SCHEMA.forEach(s => {
+    const n = getNutrition(s.key);
+    const g = scaledAmount(s.key);
+    weight += g;
+    kcal += g * n.kcal / 100;
+    P    += g * n.P    / 100;
+    F    += g * n.F    / 100;
+    C    += g * n.C    / 100;
+    fib  += g * n.fib  / 100;
+  });
+  return { kcal, P, F, C, fib, weight };
+}
+
+function gToTbsp(grams, tbspWeight) {
+  return grams / tbspWeight;
+}
+
+function fmtAmount(key, grams) {
+  const n = getNutrition(key);
+  const unit = n.liquid ? 'ml' : 'g';
+  const tbsp = gToTbsp(grams, n.tbsp);
+  const tbspStr = tbsp < 0.4 ? '< ½' :
+                  tbsp < 0.85 ? '~ ½' :
+                  tbsp < 1.3 ? '~ 1' :
+                  tbsp.toFixed(1).replace('.0','').replace('.5','½');
+  return {
+    main: `${Math.round(grams)} ${unit}`,
+    tbsp: `≈ ${tbspStr} c. à s.`,
+  };
+}
+
+/* ===========================================================
+   RENDER
+   =========================================================== */
+
+function renderMacros() {
+  const m = computeMacros();
+  const perBar = (v) => v / state.bars;
+  const pPct = m.kcal > 0 ? (m.P * 4 / m.kcal * 100) : 0;
+
+  document.getElementById('m-kcal').firstChild.nodeValue = Math.round(perBar(m.kcal));
+  document.getElementById('m-prot').firstChild.nodeValue = perBar(m.P).toFixed(1);
+  document.getElementById('m-lip').firstChild.nodeValue  = perBar(m.F).toFixed(1);
+  document.getElementById('m-fib').firstChild.nodeValue  = perBar(m.fib).toFixed(1);
+  document.getElementById('m-glu').textContent = perBar(m.C).toFixed(1);
+  document.getElementById('batch-weight').textContent = Math.round(m.weight) + ' g';
+  document.getElementById('batch-kcal').textContent = Math.round(m.kcal);
+
+  const badge = document.getElementById('protein-badge');
+  badge.textContent = pPct.toFixed(0) + ' % P';
+  badge.classList.remove('good','warn','bad');
+  if (pPct >= 33) badge.classList.add('good');
+  else if (pPct >= 30) badge.classList.add('warn');
+  else badge.classList.add('bad');
+}
+
+function renderIngredients() {
+  const wrap = document.getElementById('ingredients-list');
+  wrap.innerHTML = '';
+  SCHEMA.forEach(s => {
+    const n = getNutrition(s.key);
+    const g = scaledAmount(s.key);
+    const amt = fmtAmount(s.key, g);
+
+    const div = document.createElement('div');
+    div.className = 'ing' + (s.kind === 'substitutable-locked' ? ' locked' : '');
+
+    let html = '<div class="ing-head">';
+    html += `<div class="ing-name">${n.name}`;
+    if (s.kind === 'substitutable-locked') html += ' <span class="lock">🔒 auto</span>';
+    html += '</div>';
+    html += `<div class="ing-amount">${amt.main}<span class="tbsp">${amt.tbsp}</span></div>`;
+    html += '</div>';
+
+    // dropdown for substitutable
+    if (s.kind === 'substitutable' || s.kind === 'substitutable-locked') {
+      html += `<select data-slot="${s.key}">`;
+      s.options.forEach(opt => {
+        const sel = state.selections[s.key] === opt ? 'selected' : '';
+        html += `<option value="${opt}" ${sel}>${NUTRITION[opt].name}</option>`;
+      });
+      html += '</select>';
+    }
+
+    // controls + macro
+    html += '<div class="ing-controls">';
+    if (s.kind === 'fixed' || s.kind === 'substitutable') {
+      // stepper for editable amount
+      const step = n.liquid ? 5 : (s.key === 'vanilla' ? 1 : 5);
+      html += '<div class="stepper">';
+      html += `<button data-act="dec" data-key="${s.key}" data-step="${step}">−</button>`;
+      html += `<span class="value">${Math.round(g)} ${n.liquid ? 'ml' : 'g'}</span>`;
+      html += `<button data-act="inc" data-key="${s.key}" data-step="${step}">+</button>`;
+      html += '</div>';
+    } else {
+      html += `<span style="font-size:11px;color:var(--ink-3);font-family:var(--mono)">cible : ${state.targetProtein} g P/barre</span>`;
+    }
+    // macro breakdown
+    const pT = g * n.P / 100;
+    const fT = g * n.F / 100;
+    const kT = g * n.kcal / 100;
+    html += `<div class="ing-macro"><span><b>${Math.round(kT)}</b>kcal</span><span><b>${pT.toFixed(1)}</b>P</span><span><b>${fT.toFixed(1)}</b>L</span></div>`;
+    html += '</div>';
+
+    div.innerHTML = html;
+    wrap.appendChild(div);
+  });
+
+  // wire up event listeners
+  wrap.querySelectorAll('select').forEach(sel => {
+    sel.addEventListener('change', (e) => {
+      state.selections[e.target.dataset.slot] = e.target.value;
+      saveState();
+      renderAll();
+    });
+  });
+  wrap.querySelectorAll('button[data-act]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const key = e.target.dataset.key;
+      const step = parseInt(e.target.dataset.step);
+      const act = e.target.dataset.act;
+      const scale = state.bars / state.scaleBase;
+      const currentScaled = state.amounts[key] * scale;
+      const newScaled = Math.max(0, currentScaled + (act === 'inc' ? step : -step));
+      state.amounts[key] = newScaled / scale;
+      saveState();
+      renderAll();
+    });
+  });
+}
+
+function renderSteps() {
+  // dynamic ingredient names in steps
+  const chia = getDisplayName('chia');
+  const psy  = getDisplayName('psyllium');
+  const syr  = getDisplayName('syrup');
+  const wat  = getDisplayName('water');
+  const wpi  = getDisplayName('protein');
+  const gly  = getDisplayName('glycine');
+  const van  = getDisplayName('vanilla');
+  const nb   = getDisplayName('nutbutter');
+  const pw   = getDisplayName('powder');
+
+  const steps = [
+    {
+      t: 'Hydrater chia + psyllium',
+      x: `Dans un bol, mélanger <b>${chia}</b>, <b>${psy}</b>, <b>${syr}</b> et <b>${wat}</b>. Laisser gonfler 5 min jusqu'à gel épais et homogène.`
+    },
+    {
+      t: 'Mélange sec',
+      x: `Dans un saladier, mélanger <b>${wpi}</b>, <b>${pw}</b>, <b>${gly}</b>, <b>${van}</b> et une pincée de sel. Désagréger les amas à la fourchette.`
+    },
+    {
+      t: 'Incorporer la matière grasse',
+      x: `Ajouter <b>${nb}</b> tiédi 15 s au micro-ondes si trop ferme. Travailler à la spatule jusqu'à texture sablée homogène, sans grumeau.`
+    },
+    {
+      t: 'Lier la pâte',
+      x: `Verser le gel chia/psyllium sur le sablé. Mélanger vivement 30–40 s jusqu'à pâte dense et compacte. Goûter et ajuster vanille/sel avant de tasser.`
+    },
+    {
+      t: 'Tasser dans le moule',
+      x: `Transférer dans un moule (≈ 20 × 12 cm) tapissé de papier cuisson. Tasser fermement sur 1,5 cm avec le dos d'une cuillère humidifiée. Lisser la surface.`
+    },
+    {
+      t: 'Repos au frigo',
+      x: `Filmer et placer au frigo <b>2 h minimum</b> (idéal 4 h ou une nuit). Le froid finit le travail du psyllium et donne la tenue définitive.`
+    },
+    {
+      t: 'Découper et emballer',
+      x: `Démouler, découper en <b>${state.bars} barres</b> au couteau humidifié, emballer individuellement (papier sulfu + sachet zip). Conserver au frigo.`
+    },
+  ];
+
+  const list = document.getElementById('steps-list');
+  list.innerHTML = steps.map((s, i) => `
+    <div class="step">
+      <div class="step-num">${i+1}</div>
+      <div class="step-body">
+        <div class="step-title">${s.t}</div>
+        <div class="step-text">${s.x}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBars() {
+  document.getElementById('bars-count').textContent = state.bars;
+  document.getElementById('bars-input').value = state.bars;
+  document.getElementById('target-val').textContent = state.targetProtein;
+}
+
+function renderAll() {
+  renderBars();
+  renderIngredients();
+  renderSteps();
+  renderMacros();
+}
+
+/* ===========================================================
+   WIRE UP
+   =========================================================== */
+
+document.getElementById('bars-input').addEventListener('input', (e) => {
+  state.bars = parseInt(e.target.value);
+  saveState();
+  renderAll();
+});
+
+document.getElementById('target-minus').addEventListener('click', () => {
+  state.targetProtein = Math.max(8, state.targetProtein - 1);
+  saveState();
+  renderAll();
+});
+document.getElementById('target-plus').addEventListener('click', () => {
+  state.targetProtein = Math.min(30, state.targetProtein + 1);
+  saveState();
+  renderAll();
+});
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (confirm('Réinitialiser la recette aux valeurs par défaut ?')) {
+    state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    saveState();
+    renderAll();
+  }
+});
+
+renderAll();
+
+/* Register service worker for offline */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+</script>
+
+</body>
+</html>

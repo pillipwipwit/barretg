@@ -1,0 +1,25 @@
+{
+  "name": "Barres TG — Recette modulable",
+  "short_name": "Barres TG",
+  "description": "Recette de barres protéinées maison avec substitutions d'ingrédients et recalcul automatique des macros",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf6f0",
+  "theme_color": "#c2410c",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%23c2410c'/><text x='256' y='340' text-anchor='middle' font-family='Georgia,serif' font-size='268' font-weight='700' fill='%23faf6f0'>B</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%23c2410c'/><text x='96' y='128' text-anchor='middle' font-family='Georgia,serif' font-size='100' font-weight='700' fill='%23faf6f0'>B</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
